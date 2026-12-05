@@ -61,9 +61,8 @@ REFS = {
  "gabitto": "Gabitto MI, Travaglini KJ, Rachleff VM, et al. Integrated multimodal cell atlas of Alzheimer's disease. Nat Neurosci. 2024;27:2366-2383.",
  "chen": "Chen KH, Boettiger AN, Moffitt JR, Wang S, Zhuang X. Spatially resolved, highly multiplexed RNA profiling in single cells. Science. 2015;348:aaa6090.",
  "otuya_metab": "Otuya BG. The metabolic buffer: a quantitative framework linking synaptic energy failure to the onset of sporadic Alzheimer's disease. J Alzheimers Dis. 2026. doi:10.1177/13872877261511897.",
- "otuya_p1": "Otuya BG. Lesion geometry, not disease stage, governs the percolation collapse of cortical tissue graphs. 2026 (companion manuscript, submitted).",
+ "otuya_p1": "Otuya BG. Lesion geometry, not disease stage, governs the percolation collapse of cortical tissue graphs. 2026. Manuscript submitted for publication; companion to this study.",
  "nia": "National Institute on Aging. Synaptic and axonal degeneration in aging and Alzheimer's disease: research workshop. 2026. https://www.nia.nih.gov/research/dn/workshops/synaptic-and-axonal-degeneration-aging-alzheimers-disease-ad-and-ad-related",
- "adkp": "AD Knowledge Portal. Data release 26.8: Brain_CASCADE cerebral amyloid angiopathy Xenium collection. 2026. https://news.adknowledgeportal.org/data-release-26-8-august-2026/",
 }
 ORDER = []
 
@@ -519,8 +518,7 @@ P("We tested the most plausible candidate for a natural cut set, the vasculature
   "same cells (0.45-0.48), whereas a plaque-shaped disc of the same mass required 0.78-0.86. And at the "
   "donor level, severance price was uncorrelated with cerebral amyloid angiopathy severity (rho = -0.27, "
   "p = 0.17), microinfarct count (rho = +0.23, p = 0.24), arteriolosclerosis (rho = +0.03), or Thal phase "
-  "(rho = +0.01). Spatially resolved maps of these pathologies, which would test geometry rather than stage "
-  "directly, are only now being released [[adkp]]. Diffuse vascular loss thins the tissue; it does not pre-cut it. This matters for how "
+  "(rho = +0.01). Diffuse vascular loss thins the tissue; it does not pre-cut it. This matters for how "
   "vascular contributions to cognitive impairment are modelled: vessels are not a ready-made partition, "
   "so vascular damage must produce its effects by creating discrete barriers, not by degrading a network "
   "of perivascular channels [[iadecola,wardlaw]].")
@@ -850,7 +848,10 @@ for t in ["**Ethics.** This study is a computational reanalysis of de-identified
           "manuscript, and approved the final version.",
           "**Data availability.** All primary data are available from the SEA-AD portal "
           "(https://sea-ad.org) under its data-use terms. Derived tables generated in this study are "
-          "provided in the supplementary information and in the code repository.",
+          "provided in the supplementary information and in the code repository. A spatially resolved "
+          "collection of cerebral amyloid angiopathy, used here only to motivate Section 3.5 and not "
+          "analysed, is available from the AD Knowledge Portal "
+          "(https://news.adknowledgeportal.org/data-release-26-8-august-2026/).",
           "**Code availability.** All code required to reproduce every number and figure, including the "
           "exact minimum-cut implementation, is archived at "
           "https://github.com/Benjaminotuya1/cortical-percolation-geometry.",
