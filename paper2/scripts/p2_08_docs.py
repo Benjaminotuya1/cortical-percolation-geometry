@@ -193,8 +193,88 @@ para(d, "Minimum cuts were computed with NetworkX 3.x (minimum_cut, capacity='we
         "that retain at least one edge crossing the partition; this is the node version of the edge cut, "
         "reported as a fraction of cells so that donors of different size are comparable. Every number in "
         "the main text and every figure is produced by the scripts archived at "
-        "https://github.com/Benjaminotuya1/cortical-percolation-geometry (p2_02 to p2_07), with the derived "
+        "https://github.com/Benjaminotuya1/cortical-percolation-geometry (p2_02 to p2_10), with the derived "
         "tables included alongside.")
+
+para(d, "S9. An extended ablation control: no mass of compact lesion severs a section",
+     size=11, bold=True, align="left", before=8, after=3)
+para(d, "Ablation of a compact disc leaves the section whole at 1% of cells (Section 3.2), and a ceiling "
+        "always invites the objection that the mass tested was too small. The scan was therefore extended "
+        "to 46% of cells, the percolation threshold of the same tissue under random loss, on five donors at "
+        "ten mass fractions (1, 5, 10, 15, 20, 25, 30, 35, 40, 43 and 46%), with 20,000 cells per "
+        "section and balanced bisection by breadth-first search. The largest connected component was 1.000 "
+        "at every mass in every donor (Table S9). A disc cannot sever a section at any mass, because the "
+        "surviving tissue forms a ring around it and a ring is connected; the operation fails for want of a "
+        "boundary rather than for want of size. This is the topological statement that Section 3.9 then "
+        "raises one dimension.")
+
+disc = pd.read_csv(os.path.join(WRK, "p2_disc_sweep.csv"))
+g = disc.groupby("mass").giant.agg(["median", "min", "max"])
+tbl(d, ["Mass removed (% of cells)", "Largest component (median)", "Minimum", "Maximum"],
+    [[f"{m:g}", f"{r['median']:.3f}", f"{r['min']:.3f}", f"{r['max']:.3f}"] for m, r in g.iterrows()],
+    "Table S9. Compact-disc ablation extended to the percolation threshold. Five donors, 20,000 cells per "
+    "section, node deletion in a disc centred on the densest bin of the section.",
+    widths=[1.6, 1.8, 1.1, 1.1], fs=7.5)
+
+para(d, "S10. Alternative graph constructions", size=11, bold=True, align="left", before=8, after=3)
+para(d, "The k-nearest-neighbour rule is a choice, so two constructions that share a mean degree with "
+        "k = 6 but not a topology were built on the same coordinates of the same five donors (Section 2.7). "
+        "A Delaunay triangulation has a median degree of 5.99-6.11 and gives a median price of 1.30%; a "
+        "geometric graph joining all pairs closer than a fixed radius, that radius bisected per donor until "
+        "the mean degree was 6, gives 0.77% at radii of 97-166 um (median 117 um). With the k = 4, 6 and 8 "
+        "results of Section 3.7 (0.82, 1.17 and 1.35%), the price spans 0.77-1.35% across four graphs, "
+        "1.7-fold, and the ratio to the random-loss threshold of 46.4% stays between 34 and 56 in every one "
+        "of them. The absolute price is therefore a property of how many neighbours a cell has, and only "
+        "weakly of which rule assigned them (Table S10).")
+
+rad = pd.read_csv(os.path.join(WRK, "p2_radius_matched.csv"))
+con = pd.read_csv(os.path.join(WRK, "p2_constructions.csv"))
+rowsS10 = []
+for _, r in con.iterrows():
+    m = rad[rad.donor == r.donor].iloc[0]
+    rowsS10.append([r.donor, f"{r.degree_delaunay:.2f}", f"{100*r.price_delaunay:.2f}",
+                    f"{r.radius_um:.0f}", f"{m.degree:.2f}", f"{100*m.price:.2f}"])
+tbl(d, ["Donor", "Degree (Delaunay)", "Price (%)", "Radius (um)", "Degree (radius graph)", "Price (%)"],
+    rowsS10,
+    "Table S10. Two constructions matched in mean degree to k = 6. Price is the minimum over five cut "
+    "positions, as a fraction of cells at n = 20,000. The second radius column repeats the matched radius "
+    "obtained by bisection.",
+    widths=[1.0, 1.1, 0.8, 0.9, 1.3, 0.8], fs=7)
+
+d.add_page_break()
+para(d, "S11. Three-dimensional reconstruction", size=11, bold=True, align="left", before=0, after=3)
+para(d, "A section is a slab, so a line that spans it may span only the slab. For each of five donors the "
+        "densest 0.4 mm bin of the section was rebuilt as a block: 40 layers in z separated by the donor's "
+        "median nearest-neighbour distance, each layer a copy of the window's (x, y) cells jittered by 0.25 "
+        "of that distance, in a window 1.2 x 1.2 mm centred on the bin and capped at 5,000 cells per layer. "
+        "Blocks contained 92,640-200,000 nodes and were 342-485 um thick. k = 6 graphs were built in three "
+        "dimensions. Three lesions of fixed mass were cut from the same block: a cylinder whose radius was "
+        "set so that its volume was 4.5% of the block (76.6-91.3 um), and two sheets 80 um thick, one "
+        "perpendicular to x and one perpendicular to y, each spanning the block. The outcome was the "
+        "largest connected component as a fraction of survivors (Table S11). The rod, removing a median "
+        "5.0% of cells, left 0.998 (0.985-1.000); the two sheets, removing 7.5% and 7.7% and therefore more "
+        "tissue, bipartitioned the block to 0.504 (0.497-0.573) and 0.552 (0.520-0.572). Mass favours the "
+        "rod in this comparison, and the rod still fails. The limitation is stated in Section 4.1: the z "
+        "axis carries the measured cell spacing but not measured laminar composition, so this establishes "
+        "the topological principle rather than a measured price for a 2.5 mm column.")
+
+t3 = pd.read_csv(os.path.join(WRK, "p2_threeD.csv"))
+rowsS11 = []
+for donor, sub in t3.groupby("donor"):
+    gg = sub.set_index("lesion")
+    rowsS11.append([donor,
+                    f"{gg.spacing.iloc[0]:.1f}", f"{gg.thickness.iloc[0]:.0f}",
+                    f"{gg.loc['rod', 'radius_or_half']:.1f}",
+                    f"{100*gg.loc['rod', 'mass']:.1f} / {gg.loc['rod', 'giant']:.3f}",
+                    f"{100*gg.loc['sheet_x', 'mass']:.1f} / {gg.loc['sheet_x', 'giant']:.3f}",
+                    f"{100*gg.loc['sheet_y', 'mass']:.1f} / {gg.loc['sheet_y', 'giant']:.3f}"])
+tbl(d, ["Donor", "Spacing (um)", "Thickness (um)", "Rod radius (um)",
+        "Rod: mass % / component", "Sheet x: mass % / component", "Sheet y: mass % / component"],
+    rowsS11,
+    "Table S11. Lesions cut from the reconstructed block. Each cell gives the fraction of cells removed "
+    "and the largest connected component as a fraction of survivors. Spheres and rods are codimension 2 "
+    "and cannot separate; sheets are codimension 1 and do.",
+    widths=[0.95, 0.7, 0.8, 0.8, 1.15, 1.15, 1.15], fs=7)
 
 d.save(os.path.join(OUT, "02_Supplementary_Information.docx"))
 print("SI saved")
@@ -216,7 +296,12 @@ para(c, "The manuscript asks a question that the lesion literature has never pos
         "than the 46.4% required for random loss to fragment the same tissue, and an outcome that no "
         "compact lesion of any size can produce. Holding mass exactly constant, only a barrier that spans "
         "the section collapses the graph; a half-length barrier of four times the mass leaves it intact. "
-        "Severity, in other words, is a length and not a volume.", size=11, after=8)
+        "Because a section is a slab, we then rebuilt the tissue in depth, and the result sharpens rather "
+        "than weakens: a cylinder removing 5.0% of the cells leaves the block whole (largest component "
+        "0.998), while two sheets removing 7.5% split it cleanly (0.50-0.55). Mass favours the rod and the "
+        "rod still fails, because a curve in three dimensions can be walked around and a surface cannot. "
+        "Severity, in other words, is the area of a barrier, and only sheet-like lesions have one.",
+     size=11, after=8)
 para(c, "I believe the work fits the Journal of Theoretical Biology specifically rather than a clinical or "
         "neuroimaging journal, for three reasons. First, the result is a theoretical statement about tissue "
         "architecture \u2014 that cortical tissue behaves, under this operation, as a medium with no grain "
@@ -224,7 +309,7 @@ para(c, "I believe the work fits the Journal of Theoretical Biology specifically
         "supplies the dual of a classical percolation quantity, and shows that tolerance and severance are "
         "not reciprocals; that duality is of general interest beyond the cortex. Third, the analysis is "
         "explicitly falsifiable: three predictions are stated with their falsifiers, including a "
-        "mass-matched point-versus-line experiment that any laboratory with two-photon lesioning capacity "
+        "mass-matched sheet-versus-rod experiment that any laboratory with two-photon lesioning capacity "
         "could run.", size=11, after=8)
 para(c, "The manuscript is a single-author computational study. It uses only openly available, "
         "de-identified human tissue data, generates no new data, involves no human subjects, and has no "

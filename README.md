@@ -129,6 +129,10 @@ python paper2/scripts/p2_05_figures.py         # Figures 1-6
 python paper2/scripts/p2_06_scaling.py         # price vs section size, 3k / 6k / 12k cells
 python paper2/scripts/p2_07_manuscript.py      # manuscript docx from the derived tables
 python paper2/scripts/p2_08_docs.py            # supplementary information and cover letter
+python paper2/scripts/p2_09_extra.py           # disc sweep to 46%, Delaunay graph
+python paper2/scripts/p2_09b_radius.py         # radius graph matched to mean degree 6
+python paper2/scripts/p2_09c_threeD.py         # pseudo-3D block: rod vs sheet
+python paper2/scripts/p2_10_fig7.py            # Figure 7
 ```
 
 | Quantity | Value |
@@ -136,7 +140,11 @@ python paper2/scripts/p2_08_docs.py            # supplementary information and c
 | price of severance, 27 donors, n = 6,000 | 1.02% of cells (IQR 0.81-1.11%), 61 cells, 144 links |
 | after the cut | largest component 0.798, isolated fragment 0.202 |
 | same mass, random deletion | largest component 1.000 |
-| same mass, compact disc | largest component 1.000 at every mass to 20% |
+| same mass, compact disc | 1.000 at every mass to 46%, i.e. to the random threshold |
+| price on a Delaunay graph (degree 6) | 1.30% |
+| price on a radius graph matched to degree 6 | 0.77% (r = 97-166 um) |
+| 3D block, cylinder removing 5.0% | largest component 0.998 (0.985-1.000) |
+| 3D block, sheet removing 7.5% / 7.7% | 0.504 / 0.552, clean bipartition |
 | random-removal threshold of the same graphs | 46.4% (paper 1) |
 | ratio severance : random | 34-64 fold (median 45) |
 | price at five cut positions | 1.28 / 1.32 / 1.23 / 1.20 / 1.12 %, 1.18-fold span |
@@ -146,6 +154,7 @@ python paper2/scripts/p2_08_docs.py            # supplementary information and c
 | price vs section size, 3k / 6k / 12k | 1.80 / 1.12 / 0.83 %, slope -0.56 |
 | cut elongation, thickness, spacing ratio | 38.5 : 1, 72 um, 1.06 |
 | k = 4 / 6 / 8 | 0.82 / 1.17 / 1.35 %, ratio to random stable |
+| price per unit length of barrier | 61 cells over 11.6 mm = 5.3 cells per mm |
 
 **Design note: why the cut must be balanced.** A global min cut between the two margins of a section
 does not divide the tissue; it shaves the cheapest corner (0.52% of cells, 9% stranded). The physical

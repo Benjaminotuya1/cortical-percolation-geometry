@@ -170,29 +170,33 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 les = [("plaque", 0.05, 0.05, "point"), ("spherical microinfarct", 0.30, 0.30, "point"),
-       ("columnar microinfarct", 2.50, 0.30, "line"), ("laminar band", 8.00, 0.40, "line"),
-       ("electrode tract", 2.50, 1.30, "line"), ("lacune", 15.0, 5.00, "line"),
-       ("territorial infarct", 30.0, 20.0, "line")]
-fig, ax = plt.subplots(figsize=(4.4, 3.1))
-OFF = {"plaque": (8, 3), "spherical microinfarct": (-9, 2), "columnar microinfarct": (10, -11),
-       "laminar band": (7, 6), "electrode tract": (9, 5), "lacune": (7, 4), "territorial infarct": (7, 4)}
+       ("columnar microinfarct", 2.50, 0.10, "rod"), ("electrode tract", 2.50, 1.27, "rod"),
+       ("lacune", 15.0, 5.00, "point"), ("laminar band", 8.00, 0.08, "sheet"),
+       ("band crossing a gyrus", 2.50, 0.40, "sheet"), ("territorial infarct", 30.0, 0.50, "sheet")]
+fig, ax = plt.subplots(figsize=(4.4, 3.2))
+OFF = {"plaque": (8, 3), "spherical microinfarct": (-9, 3), "columnar microinfarct": (-10, -2),
+       "electrode tract": (9, 3), "lacune": (7, 4), "laminar band": (8, -1),
+       "band crossing a gyrus": (9, -3), "territorial infarct": (2, -14)}
+HAL = {"spherical microinfarct": "right", "columnar microinfarct": "right"}
+COL = {"point": "#8c8c8c", "rod": "#e0a33a", "sheet": "#c44e52"}
 for nm, span, width, kind in les:
-    ax.scatter(span, width, s=34, c="#c44e52" if kind == "line" else "#8c8c8c",
-               edgecolor="k", linewidth=0.5, zorder=5)
+    ax.scatter(span, width, s=34, c=COL[kind], edgecolor="k", linewidth=0.5, zorder=5)
     ax.annotate(nm, (span, width), textcoords="offset points", xytext=OFF[nm], fontsize=6.3,
-                ha="right" if nm == "spherical microinfarct" else "left")
+                ha=HAL.get(nm, "left"))
 xx = np.logspace(-1.5, 1.6, 100)
 for frac, ls in [(0.01, ":"), (0.05, "--"), (0.20, "-.")]:
     ax.plot(xx, frac * 11.0**2 / xx, ls=ls, lw=0.7, color="#999999")
-    ax.text(0.55, frac * 11.0**2 / 0.55, f"{int(frac*100)}% of an 11 mm block", fontsize=5.6, color="#777777", va="bottom")
+    ax.text(0.075, frac * 11.0**2 / 0.075, f"{int(frac*100)}% of an 11 mm block", fontsize=5.6, color="#777777", va="bottom")
 ax.axvline(2.5, color="#4c72b0", lw=0.8)
-ax.text(2.62, 3e2, "cortical thickness", fontsize=6, color="#4c72b0", rotation=90, va="bottom")
+ax.text(2.58, 4.5e1, "cortical thickness", fontsize=6, color="#4c72b0", rotation=90, va="bottom")
 ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlabel("span of the lesion (mm)"); ax.set_ylabel("width of the lesion (mm)")
-ax.set_title("a lesion is a line or a point", loc="left", fontsize=8, fontweight="bold")
-ax.legend(handles=[Patch(facecolor="#c44e52", edgecolor="k", label="severs a column"),
-                   Patch(facecolor="#8c8c8c", edgecolor="k", label="does not")],
-          frameon=False, fontsize=6.3, loc="lower right")
+ax.set_title("span and shape decide what severs", loc="left", fontsize=8, fontweight="bold", pad=6)
+ax.set_xlim(0.03, 100)
+ax.legend(handles=[Patch(facecolor="#c44e52", edgecolor="k", label="sheet: severs"),
+                   Patch(facecolor="#e0a33a", edgecolor="k", label="rod: severs a section only"),
+                   Patch(facecolor="#8c8c8c", edgecolor="k", label="point: nothing")],
+          frameon=False, fontsize=6.2, loc="upper center", bbox_to_anchor=(0.5, -0.26), ncol=3)
 fig.savefig(os.path.join(FIG, "Fig6_clinical.png"), dpi=350, bbox_inches="tight")
 plt.close(fig)
 print("figures written to", FIG)
