@@ -242,9 +242,10 @@ tbl(d, ["Donor", "Degree (Delaunay)", "Price (%)", "Radius (um)", "Degree (radiu
     widths=[1.0, 1.1, 0.8, 0.9, 1.3, 0.8], fs=7)
 
 d.add_page_break()
-para(d, "S11. Three-dimensional reconstruction", size=11, bold=True, align="left", before=0, after=3)
+para(d, "S11. Extruded three-dimensional model", size=11, bold=True, align="left", before=0, after=3)
 para(d, "A section is a slab, so a line that spans it may span only the slab. For each of five donors the "
-        "densest 0.4 mm bin of the section was rebuilt as a block: 40 layers in z separated by the donor's "
+        "densest 0.4 mm bin of the section was extruded into a block - the measured plane repeated in depth, "
+        "not an anatomical reconstruction of the cortical column: 40 layers in z separated by the donor's "
         "median nearest-neighbour distance, each layer a copy of the window's (x, y) cells jittered by 0.25 "
         "of that distance, in a window 1.2 x 1.2 mm centred on the bin and capped at 5,000 cells per layer. "
         "Blocks contained 92,640-200,000 nodes and were 342-485 um thick. k = 6 graphs were built in three "

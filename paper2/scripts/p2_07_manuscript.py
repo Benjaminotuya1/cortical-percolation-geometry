@@ -197,18 +197,18 @@ P("How much a focal lesion matters is almost always answered by weighing it: les
   "transcripts from the middle temporal gyrus of 27 donors, we build donor-specific cell graphs and "
   "compute, by exact minimum cut, the smallest set of cells whose simultaneous removal separates a "
   "block of cortex from the rest of the section. The median price of severance is **1.02% of cells** "
-  "(interquartile range 0.81-1.11%), or 61 cells and 144 intercellular links over an 11.6 mm path - "
+  "at 6,000 cells per section (interquartile range 0.81-1.11%), or 61 cells and 144 links over an 11.6 mm path - "
   "5.3 cells per millimetre of barrier - between 34- and 64-fold cheaper than the 46.4% needed for "
   "random loss to fragment the same tissue, and an outcome that no equal-mass compact lesion can "
-  "produce at any mass up to 46%. The price hardly depends on where the cut is "
-  "placed (1.18-fold), scales as 1/L with field size (slope -0.56), and yields a cut 38.5-fold "
+  "produce at any mass up to 46%. The price hardly depends on cut position (1.18-fold), scales as "
+  "1/L with field size (slope -0.56), and yields a cut 38.5-fold "
   "elongated and 72 um thick that follows no natural seam. Holding mass constant, the "
   "discriminator is span: a band that traverses the section drops the largest connected component to "
   "0.50 at about 3% of cells, a half-length band of the same width leaves it at 1.000 up to 16%, and "
-  "width beyond 200 um adds nothing. Rebuilt in three dimensions, span "
+  "width beyond 200 um adds nothing. In three dimensions, span "
   "becomes dimension: a cylindrical lesion removing 5.0% of cells leaves the block whole (0.998), "
   "whereas sheets removing 7.5% split it cleanly (0.50-0.55). One rule therefore sorts inert from "
-  "consequential pathology. Plaques, spherical microinfarcts and columnar microinfarcts are points or "
+  "consequential pathology. Plaques, spherical and columnar microinfarcts are points or "
   "rods, which paths route around; laminar bands, bands crossing a gyrus and territorial infarcts are "
   "sheets. Severity should be reported as the area of the barrier a lesion creates.", space_after=8)
 
@@ -305,7 +305,7 @@ P("2. Methods", size=13, bold=True, align="left", space_before=12, space_after=6
 P("2.1 Data", size=11.5, bold=True, align="left", space_before=6, space_after=3)
 P("We used the SEA-AD middle temporal gyrus (MTG) MERFISH resource [[gabitto]], a spatially resolved "
   "single-cell transcriptomic dataset generated with multiplexed error-robust fluorescence in situ "
-  "hybridisation [[chen,adkp]]. The release analysed here contains 1,887,729 cells with segmented centroids "
+  "hybridisation [[chen]]. The release analysed here contains 1,887,729 cells with segmented centroids "
   "across 27 donors (median 53,555 cells per donor; range 12,496-203,040), each section spanning "
   "approximately 11.6 x 13.2 mm of cortical grey matter and underlying white matter. Every cell carries "
   "donor identity, Braak stage, a composite cognitive score, and, for 330,127 cells, a cortical layer "
@@ -324,6 +324,15 @@ P("Each cell is a node. Edges were placed between each cell and its k = 6 neares
   "geometric, its percolation threshold depends on k; the companion study reports the full dependence "
   "[[otuya_p1]].")
 
+P("Two properties of this construction bound what it can mean. An edge marks proximity, not a synapse: "
+  "two centroids 11 um apart need not share a process, and no projection - axonal or dendritic - is "
+  "represented across a distance of more than a few cell diameters. The graph is therefore a model of "
+  "local coupling, the neuropil-scale substrate that a microinfarct, a laminar band or an interstitial "
+  "lesion physically destroys, and not a model of long-range tractography. The severance result survives "
+  "that restriction for a reason worth stating plainly: a focal lesion does not have to be a barrier in "
+  "order to interrupt an axon, because it transects every fibre that passes through it, whatever its "
+  "shape. What the barrier decides is not axonal through-traffic but whether the surviving tissue is still "
+  "one connected object for local propagation, and that is the only question this paper answers.")
 P("2.3 Balanced severance", size=11.5, bold=True, align="left", space_before=6, space_after=3)
 P("The object we price is a cut that divides the section into two parts of comparable size, not one that "
   "shaves a corner. For each donor we projected all cell centroids onto the first principal axis of the "
@@ -377,11 +386,13 @@ P("Two further graphs were built from the same coordinates to ask whether the pr
   "extended from 1% to 46% of cells, the point at which random loss fragments the same graphs, so that the "
   "claim about ablation could be stated without a ceiling.")
 
-P("2.8 Three-dimensional reconstruction", size=11.5, bold=True, align="left", space_before=6,
+P("2.8 Extruded three-dimensional model", size=11.5, bold=True, align="left", space_before=6,
   space_after=3)
-P("A section is a thin sample, and a line that spans a section spans only a slab, so we rebuilt the "
-  "neighbourhood of the densest region of five donors in depth. Section coordinates (x, y) served as the "
-  "tangential plane and depth z was synthesised: 40 layers separated by the donor's median "
+P("A section is a thin sample, and a line that spans a section spans only a slab, so we built an "
+  "extruded block: the measured plane repeated in depth, not an anatomical reconstruction. There is no "
+  "laminar variation across z, no change in cell type or packing, and no vertical fibre architecture. "
+  "What the extrusion can test is the one property it does preserve, the topology of the barrier. Section "
+  "coordinates (x, y) served as the tangential plane and depth z was synthesised: 40 layers separated by the donor's median "
   "nearest-neighbour distance (342-485 um in total), each layer a copy of the window's cells jittered by "
   "0.25 of that distance, in a window 1.2 x 1.2 mm centred on the densest 0.4 mm bin and capped at 5,000 "
   "cells per layer. Graphs were built in three dimensions with k = 6, as before. Three lesions were then "
@@ -492,7 +503,8 @@ P("We tested the most plausible candidate for a natural cut set, the vasculature
   "same cells (0.45-0.48), whereas a plaque-shaped disc of the same mass required 0.78-0.86. And at the "
   "donor level, severance price was uncorrelated with cerebral amyloid angiopathy severity (rho = -0.27, "
   "p = 0.17), microinfarct count (rho = +0.23, p = 0.24), arteriolosclerosis (rho = +0.03), or Thal phase "
-  "(rho = +0.01). Diffuse vascular loss thins the tissue; it does not pre-cut it. This matters for how "
+  "(rho = +0.01). Spatially resolved maps of these pathologies, which would test geometry rather than stage "
+  "directly, are only now being released [[adkp]]. Diffuse vascular loss thins the tissue; it does not pre-cut it. This matters for how "
   "vascular contributions to cognitive impairment are modelled: vessels are not a ready-made partition, "
   "so vascular damage must produce its effects by creating discrete barriers, not by degrading a network "
   "of perivascular channels [[iadecola,wardlaw]].")
@@ -564,7 +576,7 @@ P("The clinical consequence is a reclassification, not a refinement. Two lesions
   "on opposite sides of the divide: a 300 um sphere and a 300 um-thick band are both 'small lesions' by "
   "volume, and one is inert while the other severs a column of cortex from its neighbours. Conversely, a "
   "lacune that occupies a large volume is not severe because of that volume, nor because it is 15 mm long: "
-  "it is a sphere, and a sphere does not separate. Volume and severity come apart precisely where the "
+  "it is a compact ovoid, and a compact ovoid does not separate. Volume and severity come apart precisely where the "
   "current literature treats them as synonyms [[smith2012,vanveluw2017,arvanitakis]].")
 
 add_fig(os.path.join(FIG, "Fig6_clinical.png"), 6.3)
@@ -578,8 +590,9 @@ P("Figure 6. Geometry map of human lesions. Span against width, both logarithmic
 P("3.9 In three dimensions only a sheet separates a block", size=11.5, bold=True, align="left",
   space_before=8, space_after=3)
 P("A line that spans a section spans only a slab of the block it was cut from, so the separators priced so "
-  "far could in principle be separators of drawings rather than of tissue. We rebuilt each donor's densest "
-  "window as a block 1.2 x 1.2 mm across and 342-485 um deep, 40 layers at the measured cell spacing, and "
+  "far could in principle be separators of drawings rather than of tissue. We therefore extruded each "
+  "donor's densest window into a block 1.2 x 1.2 mm across and 342-485 um deep, 40 copies of the "
+  "measured plane at the measured cell spacing, with no laminar variation in composition, and "
   "cut three lesions of fixed mass from the same block (Figure 7, Table 5). A cylinder 78-91 um in radius, "
   "removing 5.0% of the cells, left the largest component at 0.998 (range 0.985-1.000): the block stays "
   "whole, because paths route around a rod in the plane perpendicular to it. Two sheets 80 um thick, "
@@ -685,7 +698,7 @@ table(["Lesion", "Shape", "Span (mm)", "Width (mm)", "Mass (%)", "Severs?", "Lar
        ["CAA-affected vessel", "tube", "0.10", "0.05", "<0.1", "no", "1.000"],
        ["Columnar microinfarct", "rod", "2.5", "0.10", "~1", "no", "0.998"],
        ["Electrode tract (DBS)", "rod", "2.5", "1.27", "~3", "no", "0.998"],
-       ["Lacune", "sphere", "15", "5", ">10", "no", "1.000"],
+       ["Lacune", "ovoid", "15", "5", ">10", "no", "1.000"],
        ["Laminar band (necrosis)", "sheet", "8.0", "0.08", "~2", "yes", "0.50"],
        ["Band crossing a gyrus", "sheet", "2.5", "0.08", "~1", "yes", "0.50"],
        ["Territorial infarct wall", "sheet", "30", "0.5", ">10", "yes", "0.50"]],
