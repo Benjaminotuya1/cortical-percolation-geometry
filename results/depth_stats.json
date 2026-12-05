@@ -1,0 +1,24 @@
+{
+  "depth_n_donors": 16,
+  "depth_friedman_chi2": 16.05000000000001,
+  "depth_friedman_p": 0.001107529494380319,
+  "depth_median_by_layer": {
+    "L2/3": 0.451757197268993,
+    "L4": 0.39112316679911396,
+    "L5": 0.40545336628546147,
+    "L6": 0.41803828040107127
+  },
+  "depth_spread_median": 0.10405411317932278,
+  "depth_spread_max": 0.17767494435538472,
+  "depth_L23_vs_L6_p": 0.033538818359375,
+  "depth_L23_vs_L5_p": 0.0155029296875,
+  "depth_L4_vs_L6_p": 0.49542236328125,
+  "depth_L23_vs_braak_rho": 0.019360965916606285,
+  "depth_L23_vs_braak_p": 0.9372950755459816,
+  "depth_L4_vs_braak_rho": -0.5430229843807707,
+  "depth_L4_vs_braak_p": 0.019870382075430296,
+  "depth_L5_vs_braak_rho": 0.007905230784164075,
+  "depth_L5_vs_braak_p": 0.9721476547070492,
+  "depth_L6_vs_braak_rho": -0.11314275369810105,
+  "depth_L6_vs_braak_p": 0.6253304400286064
+}

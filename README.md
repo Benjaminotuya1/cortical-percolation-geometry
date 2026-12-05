@@ -1,0 +1,112 @@
+# Cortical percolation geometry
+
+Code and derived results for the manuscript *Lesion geometry, not disease stage, governs the
+percolation collapse of cortical tissue graphs: a single-cell spatial audit of 1.9 million cells
+from 27 human donors*.
+
+The central question is whether the percolation threshold of a cortical tissue graph can be read as
+a disease parameter. It cannot: the threshold is fixed by graph construction and is insensitive to
+Braak stage, while the geometry of cell loss decides whether collapse is possible at all.
+
+## Headline numbers
+
+| Quantity | Value |
+|---|---|
+| collapse threshold across 27 donors | 0.464 +/- 0.006 (CV 1.3%) |
+| threshold vs Braak stage | Spearman rho = -0.30, p = 0.13 |
+| threshold vs continuous pseudo-progression | rho = 0.01, p = 0.96 |
+| threshold vs construction (k = 4 -> 12) | 0.282 -> 0.695, rho = 1.00 |
+| Moran's I, synaptic deficit vs blank probes | 0.118 vs 0.044 (2.7x) |
+| donor-level XGBoost, leave-one-out | rho = -0.23, R2 = -0.90, permutation p = 0.71 |
+| compact lesions (12 x r = 300 um) | f_c rises to 0.644 |
+| single transecting barrier | no crossing; largest component 0.50-0.51 |
+| two crossed barriers | f_c = 0.030 |
+| synthetic crossed cuts, L = 60 -> 240 | 0.055 -> 0.012 (slope -1.12) |
+| synthetic cut width, 1 -> 16 link lengths | 0.028 -> 0.025 (no effect) |
+| compact loss vs scattered, all donors | +0.189, Wilcoxon p = 6e-08, 25/26 donors up |
+| crossed cuts, all donors | 27/27 collapse, median f_c = 0.040 (0.033-0.140) |
+| single cut, all donors | no crossing in 18/27; unstable in the other 9 |
+| threshold by layer (n = 16 donors) | L2/3 0.452, L4 0.391, L5 0.405, L6 0.418 |
+| layer effect vs stage effect | within-donor spread 0.104 vs 0.026 across Braak |
+
+## Data
+
+SEA-AD middle temporal gyrus MERFISH, release 2024-12-11. Open, credential-free:
+
+```
+aws s3 cp --no-sign-request \
+  s3://sea-ad-spatial-transcriptomics/SEAAD_MTG_MERFISH.2024-12-11.h5ad .
+```
+
+475 MB. Described at <https://brain-map.org/consortia/sea-ad>. The object is read with `h5py`
+directly; loading it whole with `anndata` needs several GB of RAM and is not required.
+
+## Running
+
+```bash
+pip install -r requirements.txt
+python scripts/sp_01_meta.py        # donor and coordinate audit
+python scripts/sp_02_scores.py      # per-cell programme scores (chunked read)
+python scripts/sp_03_percolation.py # thresholds and removal orders, 27 donors
+python scripts/sp_04_controls.py    # Moran's I, k-sweep, bootstrap intervals
+python scripts/sp_05_geometry.py    # compact / barrier / crossed-barrier experiments
+python scripts/sp_07_quick_shap.py  # donor table, SHAP, cell-level CV comparison
+python scripts/sp_08_null.py        # label permutation null, bootstrap rank stability
+python scripts/sp_09_figures.py     # figures and the statistics block
+python scripts/sp_13_synthetic.py   # propositions tested on Poisson tissue, no biology
+python scripts/sp_14_geometry_all.py # all four geometries in all 27 donors
+python scripts/sp_15_depth.py       # per-layer thresholds from depth annotation
+python scripts/sp_16_fig6.py        # Figure 6 (replication and layer dependence)
+```
+
+Roughly 95 minutes end to end on an 8-core laptop. `scripts/sp_06_attribution.py` is the
+single-process version of `sp_07` + `sp_08` and is kept for reference; it is much slower.
+
+## Design notes
+
+**Normalisation.** The collapse curve is the largest connected component divided by the number of
+*surviving* cells, not by the original population. This asks whether what remains is one object,
+not how much remains.
+
+**Why a threshold alone is not enough.** A single transecting cut splits the tissue into two halves
+of nearly equal size, so the largest component settles at one half and the statistic never crosses
+0.5. No threshold exists, yet the graph has already disintegrated. Always plot the curve.
+
+**Blank probes as an empirical null.** The panel contains 40 blank probes. Scoring them exactly like
+the biological programmes gives a measurement of what the panel reports when there is nothing to
+report: detection artefacts, segmentation spillover, region-specific background. Every biological
+statistic is reported against this null.
+
+**Synthetic controls before biology.** `sp_13_synthetic.py` runs the entire geometry argument on
+Poisson point processes, with no genes and no disease. It is a unit test for the theory: it confirmed
+the bounded-lesion proposition, refuted the width dependence we had assumed for a transecting cut
+(the correct scale is the link length, not the lesion width), and established that a single cut
+cannot produce a crossing because the largest component settles at one half.
+
+**Replication, not a single section.** The four geometries were run on every donor (sp_14) because one section cannot separate a property of cortex from a property of that section. Compact loss raised the threshold in 25 of 26 donors; crossed cuts collapsed all 27; the single cut failed to produce a crossing in 18 and gave an unstable one in the rest.
+
+**Layers are not interchangeable.** Layer labels exist for 330,127 cells and 16 donors carry all four layers. Thresholds differ by layer (Friedman p = 0.001) and the within-donor spread across layers, 0.104, is four times the entire spread across Braak stages, 0.026 (sp_15).
+
+**Donor grouping.** Coordinates fingerprint the donor: a cell-level classifier using x and y reaches
+AUC 1.000 under both random and donor-grouped cross-validation. Excluding coordinates gives
+0.696 (random) versus 0.669 (donor-grouped), so pseudoreplication is real but modest for this
+endpoint.
+
+## License
+
+MIT for the code. The derived tables in `results/` are released under CC-BY-4.0.
+
+## Follow-up analyses (paper 2 pilots)
+
+`scripts/sp_17_vascular.py` asks whether the vasculature, traced by its own endothelial cells,
+works as a built-in cut set. It does not: an endothelial-ordered attack collapses the graph at
+f_c = 0.49-0.55, no cheaper than random removal (0.45-0.48), while a compact plaque-like hole
+needs 0.78-0.86. Diffuse perivascular loss is ordinary thinning, not disconnection.
+`results/vascular_pilot.json`, `results/seaad_vascular_fc.csv`.
+
+`scripts/sp_18_mincut.py` prices the cheapest disconnection with a global minimum cut. A
+6,000-cell patch separates for 56 links (about 0.9% of its cells) in under a second, and the cut
+sits at the geometric waist of the section. `results/mincut_pilot.json`.
+
+Donor-level vascular pathology does not move the threshold: CAA score rho = -0.27 (p = 0.17),
+arteriolosclerosis +0.03, microinfarct count +0.23 (p = 0.24), Thal phase +0.01.

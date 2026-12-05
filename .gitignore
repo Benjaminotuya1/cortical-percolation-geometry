@@ -1,0 +1,5 @@
+*.h5ad
+*.parquet
+__pycache__/
+*.pyc
+.DS_Store

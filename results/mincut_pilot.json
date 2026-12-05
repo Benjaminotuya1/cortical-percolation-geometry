@@ -1,0 +1,26 @@
+{
+ "H21.33.023": {
+  "n": 12000,
+  "min_cut_edges": 0,
+  "cut_cells": 0,
+  "mass": 0.0,
+  "giant_after": 1.0,
+  "width_um": null
+ },
+ "H20.33.004": {
+  "n": 12000,
+  "min_cut_edges": 0,
+  "cut_cells": 0,
+  "mass": 0.0,
+  "giant_after": 1.0,
+  "width_um": null
+ },
+ "H21.33.025": {
+  "n": 12000,
+  "min_cut_edges": 0,
+  "cut_cells": 0,
+  "mass": 0.0,
+  "giant_after": 1.0,
+  "width_um": null
+ }
+}

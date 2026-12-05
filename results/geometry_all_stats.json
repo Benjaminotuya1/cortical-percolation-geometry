@@ -1,0 +1,18 @@
+{
+  "geo_all_n": 27,
+  "geo_all_compact_gt_random": 25,
+  "geo_all_compact_p": 5.960464477539063e-08,
+  "geo_all_compact_delta_median": 0.1885004909593811,
+  "geo_all_single_no_cross": 18,
+  "geo_all_single_end_median": 0.84375,
+  "geo_all_two_median": 0.04002687634024304,
+  "geo_all_two_min": 0.03347652137292062,
+  "geo_all_two_max": 0.14,
+  "geo_all_two_below_random": 27,
+  "geo_all_fc_random_vs_braak_rho": -0.1357078769930244,
+  "geo_all_fc_random_vs_braak_p": 0.4997237223127876,
+  "geo_all_fc_compact_vs_braak_rho": 0.17425642030185637,
+  "geo_all_fc_compact_vs_braak_p": 0.39455874522400525,
+  "geo_all_fc_two_vs_braak_rho": 0.10324187771239657,
+  "geo_all_fc_two_vs_braak_p": 0.6083369202535147
+}
