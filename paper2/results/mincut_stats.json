@@ -1,0 +1,38 @@
+{
+ "3000": {
+  "n_donors": 27,
+  "mass_median": 0.006666666666666667,
+  "mass_q1": 0.004333333333333333,
+  "mass_q3": 0.0085,
+  "mass_min": 0.003,
+  "mass_max": 0.014,
+  "cells_median": 20.0,
+  "edges_median": 33.0
+ },
+ "6000": {
+  "n_donors": 27,
+  "mass_median": 0.005166666666666667,
+  "mass_q1": 0.003416666666666667,
+  "mass_q3": 0.005833333333333334,
+  "mass_min": 0.002,
+  "mass_max": 0.008166666666666666,
+  "cells_median": 31.0,
+  "edges_median": 48.0
+ },
+ "12000": {
+  "n_donors": 27,
+  "mass_median": 0.003416666666666667,
+  "mass_q1": 0.0022916666666666667,
+  "mass_q3": 0.003958333333333333,
+  "mass_min": 0.0013333333333333333,
+  "mass_max": 0.006166666666666667,
+  "cells_median": 41.0,
+  "edges_median": 63.0
+ },
+ "scaling": {
+  "exponent": -0.5980617637283319,
+  "p": 3.733255421231085e-09,
+  "note": "slope of log mass vs log n (rank)",
+  "loglog_slope": -0.5187559979932902
+ }
+}

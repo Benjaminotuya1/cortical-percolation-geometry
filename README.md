@@ -112,3 +112,46 @@ geometric waist of the section. `results/mincut_pilot.json`, `results/seaad_minc
 
 Donor-level vascular pathology does not move the threshold: CAA score rho = -0.27 (p = 0.17),
 arteriolosclerosis +0.03, microinfarct count +0.23 (p = 0.24), Thal phase +0.01.
+
+## Paper 2: the price of disconnection
+
+`paper2/` holds the full analysis for the companion manuscript *The price of disconnection: severity
+of a cortical lesion is set by the length it severs, not by the mass it removes*. Paper 1 asked how
+much tissue can be lost before cortex falls apart (tolerance, answered by the random-removal
+threshold). Paper 2 asks the dual question: how little must be removed to divide it (severance,
+answered by an exact minimum cut).
+
+```
+python paper2/scripts/p2_02_price_profile.py   # 27 donors x 5 cut positions, exact min cut
+python paper2/scripts/p2_03_sweep.py           # mass-matched geometry sweep, 5 donors
+python paper2/scripts/p2_04_sensitivity.py     # k = 4, 6, 8
+python paper2/scripts/p2_05_figures.py         # Figures 1-6
+python paper2/scripts/p2_06_scaling.py         # price vs section size, 3k / 6k / 12k cells
+python paper2/scripts/p2_07_manuscript.py      # manuscript docx from the derived tables
+python paper2/scripts/p2_08_docs.py            # supplementary information and cover letter
+```
+
+| Quantity | Value |
+|---|---|
+| price of severance, 27 donors, n = 6,000 | 1.02% of cells (IQR 0.81-1.11%), 61 cells, 144 links |
+| after the cut | largest component 0.798, isolated fragment 0.202 |
+| same mass, random deletion | largest component 1.000 |
+| same mass, compact disc | largest component 1.000 at every mass to 20% |
+| random-removal threshold of the same graphs | 46.4% (paper 1) |
+| ratio severance : random | 34-64 fold (median 45) |
+| price at five cut positions | 1.28 / 1.32 / 1.23 / 1.20 / 1.12 %, 1.18-fold span |
+| traversing band collapses at | 2.8% of cells (2.1-5.7 across donors) |
+| half-length band of the same width | 1.000 up to 16% of cells |
+| widening a traversing band, 200 -> 800 um | 0.5004 -> 0.5002, no effect |
+| price vs section size, 3k / 6k / 12k | 1.80 / 1.12 / 0.83 %, slope -0.56 |
+| cut elongation, thickness, spacing ratio | 38.5 : 1, 72 um, 1.06 |
+| k = 4 / 6 / 8 | 0.82 / 1.17 / 1.35 %, ratio to random stable |
+
+**Design note: why the cut must be balanced.** A global min cut between the two margins of a section
+does not divide the tissue; it shaves the cheapest corner (0.52% of cells, 9% stranded). The physical
+quantity of interest is a cut that separates two comparable blocks, so terminals are placed on either
+side of a quantile along the principal axis and given capacity 10^5, which forces every cut through
+tissue. Only then does the price describe a lesion that divides a column of cortex from its
+neighbours. Both numbers are reported: the unbalanced one in `results/seaad_mincut_all.csv`, the
+balanced one in `results/p2_price_profile.csv`.
+
