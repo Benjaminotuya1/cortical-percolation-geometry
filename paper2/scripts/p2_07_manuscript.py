@@ -196,9 +196,9 @@ P("How much a focal lesion matters is almost always answered by weighing it: les
   "amount destroyed; we test it directly. Using 1,887,729 spatially resolved "
   "transcripts from the middle temporal gyrus of 27 donors, we build donor-specific cell graphs and "
   "compute, by exact minimum cut, the smallest set of cells whose simultaneous removal separates a "
-  "block of cortex from the rest of the section. The median price of severance is **1.02% of cells** "
-  "at 6,000 cells per section (interquartile range 0.81-1.11%), or 61 cells and 144 links over an 11.6 mm path - "
-  "5.3 cells per millimetre of barrier - between 34- and 64-fold cheaper than the 46.4% needed for "
+  "block of cortex from the rest of the section. Severance costs **1.02% of cells** at 6,000 cells per "
+  "section (IQR 0.81-1.11%) and **0.31% on whole sections of 12,000-203,000 cells** - 61 and 152 cells "
+  "over an 11.6 mm path - between 34- and 64-fold cheaper than the 46.4% needed for "
   "random loss to fragment the same tissue, and an outcome that no equal-mass compact lesion can "
   "produce at any mass up to 46%. The price hardly depends on cut position (1.18-fold), scales as "
   "1/L with field size (slope -0.56), and yields a cut 38.5-fold "
@@ -421,6 +421,22 @@ P("The between-donor spread is modest - a 1.9-fold range from the cheapest to th
   "and it does not track disease. Price is not correlated with Braak stage, with the composite cognitive "
   "score, or with any vascular pathology score (all |rho| < 0.3, all p > 0.15; Section 3.5). Whatever "
   "sets the price, it is a property of how cortical tissue is packed, not of how diseased it is.")
+
+P("One property of the estimate needed checking before any of it could be believed. Every section was "
+  "thinned to 6,000 cells before the cut was computed, because the graph tools used at that stage did not "
+  "solve the whole section in reasonable time; thinning widens the spacing between cells and could bend the "
+  "cheapest boundary into a shape that no real tissue would support. We therefore recomputed the same "
+  "estimand on the un-thinned sections, from 12,496 to 203,040 cells (median 53,555), using a C "
+  "implementation of the max-flow that solves each of the five bisections in about a third of a second "
+  "(Section 2.2, Table S12). The exact cut on the full section is **0.31% of cells** (interquartile range "
+  "0.22-0.35%; full range 0.12-0.52%), a median of 152 cells. Subsampling was therefore conservative: "
+  "resolving the tissue more finely makes severance cheaper as a fraction, not dearer, and the 1.02% "
+  "reported above is an upper bound on the price rather than a lower one. Across donors the price falls as "
+  "n raised to -0.42, close to the -0.56 measured within donors over a narrower range (Section 3.6). The "
+  "absolute count moves the other way, from 61 to 152 cells, because a denser boundary is resolved into "
+  "more nodes: the fraction, not the count, is the scale-free quantity, and the per-millimetre length "
+  "constant of 5.3 cells is the value at the analysed resolution (13 cells per millimetre at full "
+  "density). No conclusion in this paper depends on which of the two resolutions is used.")
 
 add_fig(os.path.join(FIG, "Fig1_concept.png"), 6.3)
 P("Figure 1. The price of severance. (a) Schematic of the problem: cells (nodes) joined to their nearest "

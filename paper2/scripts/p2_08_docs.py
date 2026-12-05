@@ -277,6 +277,27 @@ tbl(d, ["Donor", "Spacing (um)", "Thickness (um)", "Rod radius (um)",
     "and cannot separate; sheets are codimension 1 and do.",
     widths=[0.95, 0.7, 0.8, 0.8, 1.15, 1.15, 1.15], fs=7)
 
+d.add_page_break()
+para(d, "S12. Exact cut on the un-thinned section", size=11, bold=True, align="left", before=0, after=3)
+para(d, "The analysed graphs were thinned to 6,000 cells to keep the cut tractable. The same estimand (the "
+        "cheapest of five bisections along the principal axis, as a fraction of cells) was then computed on "
+        "each donor's full, un-thinned cell set with a C implementation of the maximum-flow algorithm "
+        "(scipy.sparse.csgraph.maximum_flow), which solves 135 cuts in 44 s. Thinning lowered the price "
+        "rather than inflating it: the median full-section price was 0.31% of cells against 1.02% for the "
+        "same 27 donors at 6,000 cells, a 3.3-fold difference. The absolute cut grew from a median of 61 to "
+        "152 cells because a denser boundary resolves into more nodes, and the exponent of price against n "
+        "across donors was -0.42, close to the -0.56 measured within donors in Section 3.6.")
+t4 = pd.read_csv(os.path.join(WRK, "p2_fullres.csv"))
+t4 = t4.sort_values("n_full", ascending=False)
+rowsS12 = [[r.donor, f"{int(r.n_full):,}", f"{r.cut_full:.0f}", f"{r.price_full:.2f}",
+            f"{r.price_sub:.2f}", f"{r.price_full/r.price_sub:.2f}"] for r in t4.itertuples()]
+tbl(d, ["Donor", "Cells (full)", "Cut cells", "Price full (%)", "Price at 6,000 (%)", "Ratio"],
+    rowsS12,
+    "Table S12. Price of severance at full resolution. Price is the fraction of cells in the cheapest of "
+    "five bisections. The last column is the full-section price divided by the 6,000-cell price, so values "
+    "below 1 mean that thinning made the cut look more expensive.",
+    widths=[1.0, 1.05, 0.85, 1.0, 1.25, 0.7], fs=7)
+
 d.save(os.path.join(OUT, "02_Supplementary_Information.docx"))
 print("SI saved")
 
@@ -293,7 +314,7 @@ para(c, "The manuscript asks a question that the lesion literature has never pos
         "count. That convention presumes that severity scales with mass. We test the presumption directly "
         "by computing, on cell-resolution graphs of human cortex, the exact minimum cut: the smallest set "
         "of cells whose simultaneous removal divides a block of cortex from the rest. Across 27 donors and "
-        "1.89 million spatially resolved cells the answer is 1.02% of cells \u2014 34- to 64-fold cheaper "
+        "1.89 million spatially resolved cells the answer is 1.02% of cells, and 0.31% when whole un-thinned sections are priced \u2014 34- to 64-fold cheaper "
         "than the 46.4% required for random loss to fragment the same tissue, and an outcome that no "
         "compact lesion of any size can produce. Holding mass exactly constant, only a barrier that spans "
         "the section collapses the graph; a half-length barrier of four times the mass leaves it intact. "

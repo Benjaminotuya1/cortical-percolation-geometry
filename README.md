@@ -133,11 +133,13 @@ python paper2/scripts/p2_09_extra.py           # disc sweep to 46%, Delaunay gra
 python paper2/scripts/p2_09b_radius.py         # radius graph matched to mean degree 6
 python paper2/scripts/p2_09c_threeD.py         # pseudo-3D block: rod vs sheet
 python paper2/scripts/p2_10_fig7.py            # Figure 7
+python paper2/scripts/p2_11_fullres.py        # exact cut on the un-thinned sections (Table S12)
 ```
 
 | Quantity | Value |
 |---|---|
 | price of severance, 27 donors, n = 6,000 | 1.02% of cells (IQR 0.81-1.11%), 61 cells, 144 links |
+| price on the un-thinned sections, n = 12,496-203,040 | 0.31% of cells (IQR 0.22-0.35%), 152 cells, 3.3-fold cheaper than at n = 6,000 |
 | after the cut | largest component 0.798, isolated fragment 0.202 |
 | same mass, random deletion | largest component 1.000 |
 | same mass, compact disc | 1.000 at every mass to 46%, i.e. to the random threshold |
