@@ -333,6 +333,13 @@ para(c, "I believe the work fits the Journal of Theoretical Biology specifically
         "explicitly falsifiable: three predictions are stated with their falsifiers, including a "
         "mass-matched sheet-versus-rod experiment that any laboratory with two-photon lesioning capacity "
         "could run.", size=11, after=8)
+para(c, "A companion manuscript by the same author uses the same data release and the same graph "
+        "construction to ask the complementary question: how much random loss cortex tolerates before it "
+        "fragments. The present paper takes that threshold as its baseline and asks what a focal lesion "
+        "must do to divide the tissue instead. The two share the dataset and the graph construction and "
+        "nothing else - no text, no figure, no result - and each stands alone. The companion is being "
+        "submitted separately, and I disclose it here so that neither submission can be read as a divided "
+        "publication.", size=11, after=8)
 para(c, "The manuscript is a single-author computational study. It uses only openly available, "
         "de-identified human tissue data, generates no new data, involves no human subjects, and has no "
         "funding to declare. All code and derived tables are archived publicly, so every number and figure "
