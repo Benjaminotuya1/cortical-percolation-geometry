@@ -104,9 +104,11 @@ f_c = 0.49-0.55, no cheaper than random removal (0.45-0.48), while a compact pla
 needs 0.78-0.86. Diffuse perivascular loss is ordinary thinning, not disconnection.
 `results/vascular_pilot.json`, `results/seaad_vascular_fc.csv`.
 
-`scripts/sp_18_mincut.py` prices the cheapest disconnection with a global minimum cut. A
-6,000-cell patch separates for 56 links (about 0.9% of its cells) in under a second, and the cut
-sits at the geometric waist of the section. `results/mincut_pilot.json`.
+`scripts/sp_18_mincut.py` and `scripts/sp_19_mincut_all.py` price the cheapest disconnection with a
+global minimum cut, the second across all 27 donors at three patch sizes. Median cost is 31 cells out
+of 6,000 (0.52%, 48 links); the price falls as 1/L (log-log slope -0.52), and the cut sits at the
+geometric waist of the section. `results/mincut_pilot.json`, `results/seaad_mincut_all.csv`,
+`results/mincut_stats.json`.
 
 Donor-level vascular pathology does not move the threshold: CAA score rho = -0.27 (p = 0.17),
 arteriolosclerosis +0.03, microinfarct count +0.23 (p = 0.24), Thal phase +0.01.
